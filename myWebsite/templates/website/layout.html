@@ -6,17 +6,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Django Website{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-    <nav>
-        <ul>
-            <li><a href="{% url 'newApp:home' %}">Home</a></li>
-            <li><a href="{% url 'newApp:about' %}">About</a></li>
-            <li><a href="{% url 'newApp:contact' %}">Contact</a></li>
-        </ul>
-    </nav>
-    {% block content %}{% endblock %}
-    
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'newApp:home' %}">MyWebsite</a>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'newApp:home' %}">Home</a></li>
+                    <li><a href="{% url 'newApp:about' %}">About</a></li>
+                    <li><a href="{% url 'newApp:contact' %}">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 MyWebsite. Built with Django.</p>
+            <div class="footer-links">
+                <a href="{% url 'newApp:home' %}">Products</a>
+                <a href="{% url 'newApp:about' %}">About</a>
+                <a href="{% url 'newApp:contact' %}">Contact</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
